@@ -1,0 +1,86 @@
+# 隊伍名單：一行一隊，格式是  隊名: 選手, 選手
+# 還沒公布的隊伍寫 TBC:   還沒公布選手就冒號後面留空
+# 開頭是 # 的行不會顯示。改完存檔，網頁重新整理就會更新。
+# 新隊伍的隊標：把 PNG 圖片放進 logos 資料夾，檔名跟隊名一樣，例如 logos/GAM.png
+
+[PCS]
+CFO: 1Jiang, JunJia, HongSuo, Shunn, Kino, 2274
+DCG:
+GZ: Hasu7, Xin, XiaoXiang, Hermes, ShiauC
+TBC:
+TBC:
+TBC:
+TBC:
+TBC:
+
+[VCS]
+GAM: Kiaya, Sylvie, Callme, Artemis, Taki
+MVK: Kratos, Umi, SanSan, Chika, Harky, SiuLoong
+TSW: Pun, Hizto, Dire, Eddie
+SGW: Hiro02, Nern, AisyL, Aomine, Elio
+SGP:
+SCBC:
+TGB:
+TBC:
+
+[LJL]
+SHG: Marble
+DFM:
+FL: kkkkkkkkk, Ellim
+TBC:
+TBC:
+TBC:
+TBC:
+TBC:
+TBC:
+TBC:
+
+[LPL]
+AL: Breathe, Tian, Shanks, Hope, Kael
+BLG: Bin, keshi, Xun, Knight, sanling, Diable, ON
+EDG: sheer, Croco, BuLLDoG, Assum, Parukia
+IG: zika, Wei, Rookie, ELK, Meiko, TheShy
+JDG: Xiaoxu, Tarzan, Creme, About, Vampire
+LGD: Burdol, Weiwei, Tangyuan, Photic, Crisp
+LNG: Rich, xiaofang, Clozer, lxn, TheHank
+TE: Juice, Sponge, Charlotte, Starry, Peter
+TES: Zuian, Junhao, HongQ, JiaQi, fengyue
+TT: Cube, Beichuan, Angel, Ahn, ziye
+UP: ZDZ, re0, Saber, lp, Jwei
+WBG: HOYA, Guwon, Xiaohu, GALA, Ming, Erha
+WE: wenbo, Monki, Care, Leave, Moham
+XLG: hery, tianzhen, Renard, Banye, ycx
+
+[LCK]
+BNK FEARX: Thanatos, Vincenzo, VicLa, Noah, Quantum
+HANJIN BRION: Casting, GIDEON, Roamer, SeTab, Teddy, Namgung
+Dplus Kia: Doran, Kanavi, ShowMaker, Smash, Delight
+DN SOOPers: DuDu, Cuzz, Ucal, deokdam, Bluffing
+Gen.G: Siwoo, Sharvel, Chovy, Ruler, Cloud
+Hanwha Life: Kiin, Canyon, Zeka, Gumayusi, Career
+KIWOOM DRX: Haetae, Lucid, Scout, Viper, Duro
+kt Rolster: PerfecT, Raptor, Bdd, Taeyoon, Kellin
+Nongshim: Kingen, Pyosik, Calix, Deft, Andil
+T1: Zeus, Oner, Faker, Peyz, Keria
+
+[LEC]
+G2: Rooster, Lyncas, Caps, Hans Sama, Mikyx
+MKOI: BrokenBlade, Elyoya, Jojopyun, Carzzy, Alvaro
+KC: Canna, SkewMond, kyeahoo, Caliste, Busio
+NAVI: Zest, Rhilech, Karis, Supa, Parus, Poby
+SHFT: Adam, Daglas, Kamiloo, SamD, Fleshy
+SK: Kryze, Zicssi, SlowQ, 3XA, Lospa
+GX: Myrwn, Thayger, Feisty, HARPOON, Piero
+FNC: Soboro, Yike, Vladi, Doggo, Labrov
+TH: Tracyn, Razork, Jackies, Hype, Jun
+VIT: Gakgos, Sheo, Guti, Jopa, Targamas
+
+[LCS]
+Cloud9: Frog, Blaber, Loki, Yeon, CoreJJ
+Disguised: Srtty, Contractz, PhyMini, Yakkey, Mixtsure
+FlyQuest: Zamudo, Yukino, Hwichan, Tactical, Cryogen
+LYON: Naak Nako, Inspired, Saint, Berserker, Impact
+OpTic: Dhokla, KryRa, Toasty, Zven, Isles
+Sentinels: Horder, HamBak, DARKWINGS, Rahel, Huhi
+Shopify Rebellion: Clear, Gryffinn, Quad, Massu, Vulcan
+Team Liquid: Morgan, Josedeodo, Quid, FBI, Ackerman
