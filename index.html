@@ -683,7 +683,7 @@ const ASIA=['song','shan','wa','han'];
 // 素材整體調淡，內容區再蓋一層白，讓填色的選手最明顯
 const VEIL={fire:'#fffbf7',summer:'#fcfeff',han:'#fffdf7',mail:'#fdfbff',wa:'#fffefb',shan:'#fdfeff',park:'#fcfeff',mono:'#fdfdfd',sticker:'#f6f9ff',pixel:'#faf8ff',tea:'#fffafc',console:'#fffff7',mint:'#fafffc',song:'#fbfefd',bloom:'#fffcfd'};
 const FADE={mono:[.42,.8],han:[.12,.62],console:[0,.64],bloom:[.05,.72],summer:[0,.5],fire:[0,.5]};
-const fadeOn=k=>FADE[k]&&(!['summer','fire'].includes(k)||S.lang==='en');
+const fadeOn=k=>FADE[k];
 const fadeUp=(w,b,c,lo,hi)=>{const H=b+90,st=[[0,lo],[b*.3,lo],[b*.5,lo+(hi-lo)*.3],[b*.68,lo+(hi-lo)*.72],[b*.82,hi+(1-hi)*.3],[b,.97],[b+14,.94],[b+48,.5],[H,0]];return`<defs><linearGradient id="fdh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}">${st.map(([y,o])=>`<stop offset="${(y/H).toFixed(4)}" stop-color="${c}" stop-opacity="${o.toFixed(3)}"/>`).join('')}</linearGradient></defs>`+R(0,0,w,H,'url(#fdh)')};
 for(const k in VEIL){if(!T[k])continue;const a=T[k].art;T[k].art=(w,h)=>R(0,0,w,h,'#fff')+`<g opacity="${({fire:.88,summer:.9,han:.86,mono:.86,tea:.86,console:.84,mail:.9})[k]||.74}">${a(w,h)}</g>`+(fadeOn(k)?fadeUp(w,Math.min(152,h*.34),VEIL[k],...FADE[k]):'')+R(26,Math.min(152,h*.34),w-52,h-Math.min(152,h*.34)-(k==='pixel'?32:26),VEIL[k],`rx="${k==='pixel'?0:26}" opacity=".88"`)}
 const PIXN=['紫,紫,Purple','粉,粉,Pink','藍,蓝,Blue','薄荷綠,薄荷绿,Mint','草綠,草绿,Green','黃,黄,Yellow','橘,橘,Orange','灰,灰,Grey'];
