@@ -278,7 +278,7 @@ dialog{background:#fff;color:#222;color-scheme:light}#sp{width:min(900px,94vw);m
 #sheet #grid.lcp .chip{font-size:17.5px}#sheet.tall #grid.lcp .chip{font-size:calc(17.5px*var(--k))}#sheet:not(.tall) .lt{font-size:20px;min-height:40px;padding:3px 14px 5px}
 #sheet .lg .line,#sheet.tall .lg .line{margin-top:15px}#sheet .two .line+.line,#sheet .lg .line+.line{margin-top:21px}#sheet .lg .team .gem{top:-14px}#sheet .lg .team .gem img{width:23px;height:23px}
 #sheet .lg .line{z-index:2}
-#sheet .slot{position:relative;overflow:visible}.se{position:absolute;z-index:3;top:-9px;width:21px;height:21px;display:flex;align-items:center;justify-content:center;border:1px solid #bbb;border-radius:50%;background:#fff;color:#222;cursor:pointer}.se.rx{right:-6px}.se.pe{right:18px}.se:hover{background:#222;color:#fff;border-color:#222}.exporting .se{display:none}#sheet:not(.exporting) #custom{row-gap:11px}
+#sheet .slot{position:relative;overflow:visible}.se{position:absolute;z-index:3;top:-9px;width:21px;height:21px;display:flex;align-items:center;justify-content:center;border:1px solid #bbb;border-radius:50%;background:#fff;color:#222;cursor:pointer}.se.rx{right:-6px}.se.pe{right:18px}.se:hover{background:#222;color:#fff;border-color:#222}.exporting .se{display:none}#sheet:not(.exporting) #custom:has(.se){row-gap:11px}
 /* v67 */
 @media(max-resolution:1.4dppx){#sheet.cb:not(.exporting) :is(.p,.chip,#title,#legend,.lt,.box b,.slot,#noteOut,.who){font-weight:400!important}
 #sheet.cb:not(.exporting) .p{-webkit-text-stroke:.022em currentColor!important}#sheet.cb:not(.exporting) :is(.chip,.lt,#legend,.box b,#noteOut){-webkit-text-stroke:.05em currentColor!important}#sheet.cb:not(.exporting) #title{-webkit-text-stroke:.03em currentColor!important}}
@@ -1284,10 +1284,15 @@ function sizePics(s){const m=$('memoBox'),t=m.querySelector('.mt1'),pc=$('pics')
  const col=k=>small?W*.4:k*(cw+G);let k=1;while(!small&&k<3&&col(k)-32<Math.max(min,Math.min(tw,220)))k++;
  const txt=!!S.note.trim();let H=0,stk=small;
  if(txt)for(;;k--){H=small?0:fit(W-14-col(k)-(o?o+18:0));stk=H<base*.92;if(stk)H=fit(W-14-col(k));if(H>=base*.75||k===1)break}
+ const cs=[...$('custom').children].filter(e=>e.offsetHeight&&e.closest('.box').offsetHeight).map(e=>e.getBoundingClientRect()),low=cs.length?Math.max(...cs.map(r=>r.bottom)):0,top1=cs.length?Math.min(...cs.map(r=>r.top)):0,pw=H=>H*sum+g*(L.length-1),
+  tall=H=>low?Math.max(H,Math.min(240,low-pc.getBoundingClientRect().top)):H,sink=()=>{if(!low)return;const d=low-Math.max(...L.map(i=>i.getBoundingClientRect().bottom)),m0=parseFloat(getComputedStyle(pc).marginTop)||0;if(d>1)pc.style.marginTop=(m0+d).toFixed(1)+'px'};
  const nt=!txt||tw>(col(k)-32)*4.6||(stk&&o>col(k)-32);
  if(nt){m.classList.add('nt');put(Math.min(base,fit(W-28)));
-  if(!txt){const q=[...$('custom').children].find(e=>e.offsetHeight&&e.closest('.box').offsetHeight),d=q?q.getBoundingClientRect().top-pc.getBoundingClientRect().top:0;if(d>-12&&d<40)pc.style.marginTop=(2+d).toFixed(1)+'px'}return}
- m.classList.toggle('stk',stk);const c=(col(k)-32).toFixed(1)+'px';if(stk)m.style.gridTemplateColumns=c+' auto';else t.style.width=c;put(Math.min(base,H))}
+  if(!txt){const q=[...$('custom').children].find(e=>e.offsetHeight&&e.closest('.box').offsetHeight),d=q?q.getBoundingClientRect().top-pc.getBoundingClientRect().top:0;if(d>-12&&d<40)pc.style.marginTop=(2+d).toFixed(1)+'px'}if(low){put(Math.min(tall(base),fit(W-28)));if(txt)sink()}return}
+ // 照片放不到最後一位選手的高度：文字欄縮到剛好，寬度全給照片；上緣對齊框頂或第一位選手
+ if(low){const full=low-pc.getBoundingClientRect().top,part=low-top1;if(Math.min(tall(base),H)<full-3){const ln=parseFloat(getComputedStyle(nO).lineHeight)||28,wd=Math.min(tw,Math.max(96,o+2)),I=W-28,room=x=>I-20-pw(x),ok=x=>{const c=room(x);return c>=Math.max(wd,o+2)&&40+Math.ceil(tw/c)*ln+(o?ln+8:0)<=full+4};
+   const h=ok(full)?full:ok(part)?part:Math.min(part,fit(I-20-Math.max(tw<wd*2?tw:wd,o+2)));if(h>Math.min(base,H)+2){m.classList.add('stk');m.style.gridTemplateColumns=(I-19-pw(h)).toFixed(1)+'px auto';put(h);sink();return}}}
+ m.classList.toggle('stk',stk);const c=(col(k)-32).toFixed(1)+'px';if(stk)m.style.gridTemplateColumns=c+' auto';else t.style.width=c;put(Math.min(tall(base),H));sink()}
 function layout(){
  const s=$('sheet');if(!s.offsetWidth)return;s.style.zoom=1;fitLegend();scaleTall(s);sizePics(s);fitNames(s,'.team>.chip');fitPlayers(s);fitSub();fitBands(s);if(lcpLike()){const n=s.querySelector('.team>.chip .nm'),v=n&&n.style.fontSize?(parseFloat(n.style.fontSize)*20/17.5).toFixed(2)+'px':'';s.querySelectorAll('.lt').forEach(e=>e.style.fontSize=v)}centre([...s.querySelectorAll('.lt .nm')]);fitLegend();middle(s);s.querySelectorAll('.team.lit,.lt.lit').forEach(glow);
  const t=T[S.theme],w=s.offsetWidth,h=s.offsetHeight,own=SHARED['bg:'+S.theme]||(!LOCKED&&S.logos['bg:'+S.theme])||BUILTIN['bg:'+S.theme],key=[S.theme,w,h,own&&own.length,S.theme==='pixel'?setPix.v:'',S.lang==='en',S.board==='MY',CB()].join();
