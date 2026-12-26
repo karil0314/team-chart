@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png?v=2">
 <title>戰隊屬性圖</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Chiron+GoRound+TC:wght@400;700&family=LXGW+Marker+Gothic&display=swap" rel="stylesheet">
+<script>/* 字體在背景載入，載不到也不會卡住畫面 */window.webCss=(id,href)=>{const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.className='webcss';l.href=href;l.onload=()=>{l.dataset.s='ok'};l.onerror=()=>{l.dataset.s='no'};document.head.append(l);return l};webCss('gfont','https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Chiron+GoRound+TC:wght@400;700&family=LXGW+Marker+Gothic&display=swap')</script>
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:10px;background:#e9e9e7;color:#222;font:13px/1.5 "Noto Sans TC","Noto Sans KR",sans-serif}
@@ -279,6 +279,7 @@ dialog{background:#fff;color:#222;color-scheme:light}#sp{width:min(900px,94vw);m
 #sheet .lg .line,#sheet.tall .lg .line{margin-top:15px}#sheet .two .line+.line,#sheet .lg .line+.line{margin-top:21px}#sheet .lg .team .gem{top:-14px}#sheet .lg .team .gem img{width:23px;height:23px}
 #sheet .lg .line{z-index:2}
 #sheet .slot{position:relative;overflow:visible}.se{position:absolute;z-index:3;top:-9px;width:21px;height:21px;display:flex;align-items:center;justify-content:center;border:1px solid #bbb;border-radius:50%;background:#fff;color:#222;cursor:pointer}.se.rx{right:-6px}.se.pe{right:18px}.se:hover{background:#222;color:#fff;border-color:#222}.exporting .se{display:none}#sheet:not(.exporting) #custom:has(.se){row-gap:11px}
+#sheet .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#sheet #custom{grid-template-columns:repeat(4,minmax(0,1fr))}#sheet .row>.box,#sheet .slot{min-width:0}
 /* v67 */
 @media(max-resolution:1.4dppx){#sheet.cb:not(.exporting) :is(.p,.chip,#title,#legend,.lt,.box b,.slot,#noteOut,.who){font-weight:400!important}
 #sheet.cb:not(.exporting) .p{-webkit-text-stroke:.022em currentColor!important}#sheet.cb:not(.exporting) :is(.chip,.lt,#legend,.box b,#noteOut){-webkit-text-stroke:.05em currentColor!important}#sheet.cb:not(.exporting) #title{-webkit-text-stroke:.03em currentColor!important}}
@@ -881,7 +882,7 @@ const FONTS={'Noto Sans TC':['思源黑體','思源黑体','Source Han Sans','�
 const LI={tc:0,sc:1,en:2,ko:3},L={my:['全賽區','全赛区','All','전체'],myT:['LoL 電競','LoL 电竞','LoL Esports','LoL e스포츠'],myGr:['依賽區分類','按赛区分类','Group by region','지역별로 묶기'],myRg:['賽區順序','赛区顺序','Region order','지역 순서'],myN:['已選','已选','Picked','선택'],myClr:['全部移除','全部移除','Remove all','모두 빼기'],myTip:['五個賽區的隊伍都能選，最多 10 隊。填色跟各賽區共用，填過的會直接帶進來。拖曳已選的隊伍或賽區可以調整順序','五个赛区的队伍都能选，最多 10 队。填色跟各赛区共用，填过的会直接带进来。拖动已选的队伍或赛区可以调整顺序','Pick any teams from all five regions, up to 10. Colours are shared with the regional charts. Drag picked teams or regions to reorder them','다섯 지역의 모든 팀을 고를 수 있습니다(최대 10팀). 색은 각 지역 표와 공유됩니다. 선택한 팀이나 지역을 드래그하면 순서를 바꿀 수 있습니다'],myTipD:['，也可以直接在圖上拖。','，也可以直接在图上拖。',', or drag them right on the chart.','. 표에서 바로 드래그해도 됩니다.'],tools:['功能','功能','Tools','도구'],pixC:['視窗顏色','窗口颜色','Window colour','창 색상'],pixO:['自選','自选','Custom','직접 선택'],adm:['管理','管理','Manage','관리'],pic3:['備註圖片（最多 3 張）','备注图片（最多 3 张）','Note images (up to 3)','메모 이미지 (최대 3장)'],picUp:['上傳圖片','上传图片','Upload image','이미지 업로드'],stkUp:['貼到圖上','贴到图上','Add to chart','표에 붙이기'],stkOwn:['上傳自己的圖片當貼圖','上传自己的图片当贴图','Upload your own image','내 이미지를 스티커로 업로드'],dropTip:['點一下選檔案，或把圖片拖進來','点一下选文件，或把图片拖进来','Click to choose a file, or drop an image here','클릭해서 파일을 선택하거나 이미지를 끌어다 놓으세요'],drag:['拖曳可調整順序','拖动可调整顺序','Drag to reorder','드래그해서 순서 변경'],lgNew:['更換圖片','更换图片','Replace','이미지 교체'],lgDel:['移除','移除','Remove','제거'],lcpEdit:['管理 LCP 隊伍','管理 LCP 队伍','Edit LCP teams','LCP 팀 관리'],poolTip:['一行一隊，格式：隊名: 選手, 選手。存檔後所有人都會看到新的隊伍庫。','一行一队，格式：队名: 选手, 选手。保存后所有人都会看到新的队伍库。','One team per line: Team: player, player. Everyone sees the new list after you save.','한 줄에 한 팀씩, 형식: 팀명: 선수, 선수. 저장하면 모두에게 새 목록이 보입니다.'],saveIt:['儲存','保存','Save','저장'],pickTip:['最多 14 隊。點隊伍可加入或移除，圖會自動重新排滿。選單不會出現在匯出的圖片裡。','点队伍可加入或移除，图会自动重新排满。菜单不会出现在导出的图片里。','Click a team to add or remove it. This menu is not part of the exported image.','최대 14팀. 팀을 클릭하면 추가하거나 뺄 수 있고 표가 자동으로 다시 정렬됩니다. 이 메뉴는 저장한 이미지에 나오지 않습니다.'],fail2:['儲存失敗，請再試一次','保存失败，请再试一次','Could not save. Try again','저장하지 못했습니다. 다시 시도해 주세요'],tagOk:['標籤已更新，所有人看到的預設都換成這組','标签已更新，所有人看到的默认都换成这组','Tags saved as the default for everyone','태그가 모두에게 보이는 기본값으로 저장됐습니다'],tagNo:['標籤沒有存成網站預設，請再改一次','标签没有存成网站默认，请再改一次','Could not save the default tags. Try again','기본 태그로 저장하지 못했습니다. 다시 시도해 주세요'],undo1:['復原上一步','复原上一步','Undo last step','한 단계 되돌리기'],g0:['一般','一般','General','일반'],g1:['戰隊','战队','Teams','팀'],teamPick:['選擇戰隊','选择战队','Choose a team','팀 선택'],lockA:['「{n}」風格的{m}固定是 {n}，這一隊不能改標籤','“{n}”风格的{m}固定是 {n}，这一队不能改标签','In the {n} style, {n} is always {m} and can’t be changed','{n} 스타일에서는 {n}의 태그가 항상 “{m}”입니다. 바꿀 수 없습니다'],lockB:['「{n}」風格的{m}隊伍只能是 {n}','“{n}”风格的{m}队伍只能是 {n}','In the {n} style, only {n} can be {m}','{n} 스타일에서는 {n}만 {m} 팀으로 표시할 수 있습니다'],lockC:['戰隊風格不能刪除這個標籤','战队风格不能删除这个标签','This tag can’t be deleted in a team style','팀 스타일에서는 이 태그를 삭제할 수 없습니다'],unfull:['取消選滿','取消选满','Clear ','전체 해제 '],full:['選滿','选满','All ','전체 선택 '],lost:['有圖片無法放進匯出的圖','有图片无法放进导出的图','Some images could not be exported','일부 이미지를 저장 파일에 넣지 못했습니다'],cap:['最多 14 隊，請先移除一隊','最多 14 队，请先移除一队','Up to 14 teams. Remove one first','최대 14팀입니다. 먼저 한 팀을 빼 주세요'],pcsOnly:['只留 PCS','只留 PCS','PCS only','PCS만'],tbd:['名單待公布','名单待公布','Roster TBA','로스터 미정'],none:['從上方選單加入隊伍','从上方菜单加入队伍','Add teams from the menu above','위 메뉴에서 팀을 추가하세요'],rm:['移除','移除','Remove','빼기'],shot:['長按或按右鍵即可儲存圖片','长按或点右键即可保存图片','Long-press or right-click to save the image','길게 누르거나 우클릭해서 이미지를 저장하세요'],max:['隊伍和賽區最多三個屬性','队伍和赛区最多三个属性','Up to three tags for a team or region','팀과 지역은 태그를 최대 3개까지 고를 수 있습니다'],max2:['一位選手最多兩個屬性','一位选手最多两个属性','Up to two tags per player','선수 한 명당 태그는 최대 2개입니다'],split:['第一賽段選手喜好表．製作人：Karil','第一赛段选手喜好表．制作人：Karil','Split 1 Player Preferences · Made by Karil','스플릿 1 선수 취향표 · 제작: Karil'],region:['賽區','赛区','Region','리그'],tags:['顏色標籤','颜色标签','Tags','태그'],style:['風格','风格','Style','스타일'],font:['字體','字体','Font','글꼴'],pic:['備註圖片','备注图片','Note image','메모 이미지'],stk:['貼圖','贴图','Stickers','스티커'],undo:['復原','撤销','Undo','되돌리기'],clear:['清空填色','清空填色','Clear','색 초기화'],save:['匯出圖片','导出图片','Export','이미지 저장'],batch:['批次匯入隊標','批量导入队标','Import logos','로고 일괄 업로드'],bgUp:['上傳背景圖','上传背景图','Upload background','배경 업로드'],bgDel:['移除背景圖','移除背景图','Remove background','배경 제거'],pub:['下載公開版','下载公开版','Public version','공개 버전 다운로드'],custom:['自訂補充','自定义补充','Extra players','추가 선수'],memo:['備註','备注','Notes','메모'],who:['填表人','填表人','By','작성자'],whoPh:['填表人（選填）','填表人（选填）','Your name (optional)','작성자 (선택)'],notePh:['備註（選填）','备注（选填）','Note (optional)','메모 (선택)'],no:['取消','取消','Cancel','취소'],ok:['確定','确定','OK','확인'],chart:['屬性圖','属性图','Tier Chart','취향표'],add:['＋ 輸入選手 ID','＋ 输入选手 ID','+ Add player ID','＋ 선수 ID 입력'],ask:['輸入選手 ID（清空即刪除）','输入选手 ID（清空即删除）','Player ID (leave empty to delete)','선수 ID 입력 (비우면 삭제)'],tag:['編輯標籤名稱與顏色','编辑标签名称与颜色','Edit tag name and colour','태그 이름과 색 편집'],newTag:['新標籤名稱','新标签名称','New tag name','새 태그 이름'],erase:['橡皮擦','橡皮擦','Eraser','지우개'],edit:['編輯','编辑','Edit','편집'],addTag:['＋ 新增','＋ 新增','+ Add','＋ 추가'],tmOne:['戰隊風格','战队风格','Team style','팀 스타일'],lockD:['「{n}」風格的圖一定要有 {n}，想移除請先換別的風格','“{n}”风格的图一定要有 {n}，想移除请先换别的风格','The {n} style needs {n} on the chart. Change the style first to remove it','{n} 스타일에는 {n}이(가) 꼭 있어야 합니다. 빼려면 먼저 스타일을 바꿔 주세요'],pinT:['「{n}」風格的 {n} 固定在最前面，不能移動','“{n}”风格的 {n} 固定在最前面，不能移动','In the {n} style, {n} always comes first and can’t be moved','{n} 스타일에서는 {n}이(가) 항상 맨 앞에 고정됩니다'],pinR:['「{n}」風格的 {r} 固定在左上角，不能移動','“{n}”风格的 {r} 固定在左上角，不能移动','In the {n} style, {r} stays at the top left and can’t be moved','{n} 스타일에서는 {r}이(가) 항상 왼쪽 위에 고정됩니다'],capM:['最多 10 隊，請先移除一隊','最多 10 队，请先移除一队','Up to 10 teams. Remove one first','최대 10팀입니다. 먼저 한 팀을 빼 주세요'],notIn:['這張圖沒有 {n}，已先換回原本的風格','这张图没有 {n}，已先换回原本的风格','{n} isn’t on this chart, so your previous style is back','이 표에 {n}이(가) 없어 이전 스타일로 돌아갔습니다'],onlyIn:['{n} 風格只能用在 {b} 和全賽區，已先換回原本的風格','{n} 风格只能用在 {b} 和全赛区，已先换回原本的风格','The {n} style is only for {b} and All, so your previous style is back','{n} 스타일은 {b}와 전체에서만 쓸 수 있어 이전 스타일로 돌아갔습니다'],swap:['主推、副推、好感、雷區只能選一個，已從「{a}」換成「{b}」','主推、副推、好感、雷区只能选一个，已从“{a}”换成“{b}”','Pick only one of Favorite, Love, Like and Avoid: {a} changed to {b}','최애, 좋아함, 호감, 지뢰 중 하나만 고를 수 있어 “{a}”에서 “{b}”(으)로 바꿨습니다'],gone:['已刪除「{n}」，按「復原」可以還原','已删除“{n}”，按“撤销”可以恢复','Deleted {n}. Press Undo to restore it','“{n}” 삭제됨. 되돌리기를 누르면 복구됩니다'],pick:['請先選擇一個顏色','请先选择一个颜色','Pick a colour first','먼저 색을 선택하세요'],del:['移除這張圖片？','移除这张图片？','Remove this image?','이 이미지를 제거할까요?'],fail:['圖片載入失敗','图片加载失败','Could not load the image','이미지를 불러오지 못했습니다'],s1:['動物貼圖','动物贴图','Animal stickers','동물 스티커'],s2:['LoL 英雄','LoL 英雄','LoL champions','LoL 챔피언'],s3:['上傳貼圖','上传贴图','Upload','업로드'],find:['搜尋英雄','搜索英雄','Search champions','챔피언 검색']};
 const tr=k=>L[k][LI[S.lang]||0];
 const FF=f=>({'Chiron GoRound TC':'"KR Round",','LXGW Marker Gothic':'"KR Marker",','Cubic 11':'"KR Pixel",'}[f]||'')+`"${f}"`;
-const krFont=()=>{if(S.lang!=='ko'||$('krf'))return;const l=el('link');l.id='krf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap';l.onload=()=>document.fonts.ready.then(()=>layout());document.head.append(l)};
+const krFont=()=>{if(S.lang!=='ko'||$('krf'))return;webCss('krf','https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap')};
 const TN={lyon:['LYON','LYON','LYON'],fire:['秋日果实','Autumn Harvest','가을 수확'],summer:['夏日花火','Summer Sparkler','여름 불꽃놀이'],plain:['默认','Default','기본'],wa:['和风神社','Shrine','신사'],neon:['荧光 Y2K','Neon Y2K'],sticker:['蓝色贴纸拼贴','Blue Sticker'],han:['韩屋雅趣','Hanok','한옥'],shan:['青山流苏','Misty Peaks','청산'],park:['粉彩乐园','Pastel Park'],mono:['黑白星星','Mono Stars','흑백 별'],pixel:['像素视窗','Pixel Desktop','픽셀 데스크톱'],tea:['月夜蝶舞','Moonlit Wings'],agent:['特务档案','Secret Agent'],rose:['暗红蔷薇','Dark Rose'],console:['Y2K 游戏机','Y2K Arcade','Y2K 게임기'],mail:['信鸽情书','Dove Mail'],galaxy:['星际银河','Galaxy'],holo:['全息星光','Holo Star'],mint:['薄荷奶茶','Mint Milk Tea','민트 밀크티'],lattice:['新中式窗花','Window Lattice'],song:['宋式美学','Song Dynasty','송나라풍'],bloom:['粉紫花语','Lilac Bloom','라일락 꽃']};
 const DEF=[['主推','主推','Favorite','최애','Main'],['副推','副推','Love','좋아함','Second'],['好感','好感','Like','호감'],['友擔','友担',"Moots' Fav",'트친 최애',"Oomfs' Fav","Friend's Fav","Friend's Fave",'Friend pick'],['樂子','乐子','Hate-watch','비웃으면서 봄','For Laughs','Meme'],['拒列外','拒列外','Moots Only','지인한정','Oomfs Only','Friends Only','Excluded'],['雷區','雷区','Avoid','지뢰'],['厭粉','厌粉','Dislike Fanbase','팬덤 불호','Anti'],['會關注','会关注','Interested','관심 있음','Following']];
 const label=g=>{const d=DEF[+g.id.slice(1)];const n=g.n||{},l=S.lang;return n[l]||(l==='sc'&&n.tc)||(g.id[0]==='t'&&d&&d.includes(g.label)?d[LI[l]||0]:g.label)};
@@ -1165,7 +1166,9 @@ const LS={'Cubic 11':.07},LSP={'Cubic 11':.07,'LXGW Marker Gothic':.05},HW={'LXG
 const CHIP={lyon:'#fff3cc',fire:'#ffeddf',summer:'#e6f5fd',han:'#f9f0dc',mail:'#f1eafb',wa:'#fdf5de',plain:'#eff1f4',shan:'#eef0ff',park:'#e8f6fd',mono:'#efeff1',sticker:'#e9f1ff',pixel:'#f0eaff',tea:'#ffebf3',console:'#f3fad2',mint:'#fff0e6',lattice:'#ffedf3',song:'#e8f5f4',bloom:'#fdedf4'};
 const STROKE={lyon:"#fff","fire":"#fff","summer":"#fff","han":"#fff","mail":"#fff","wa":"#fff","shan":"#fff","park":"#fff","mono":"#fff","neon": "#c2377f", "sticker": "#fff", "pixel": "#fff", "tea": "#fff", "agent": "#8a0f40", "rose": "#2a0509", "console": "#fff", "galaxy": "#5a35b8", "holo": "#b0309c", "mint": "#fff", "lattice": "#fff", "song": "#fff", "bloom": "#fff"};
 const setPix=hex=>{hex=/^#[0-9a-f]{6}$/i.test(hex||'')?hex.toLowerCase():PIX0;hex=pixFix(hex);if(setPix.v===hex)return false;setPix.v=hex;PX=pixPal(hex);Object.assign(T.pixel,{ink:PX.ink,head:PX.dark,line:PX.line});CHIP.pixel=PX.chip;VEIL.pixel=PX.bg;BAND.pixel=[PX.line,PX.btn,PX.chip,PX.btn,PX.dark];return true};
+let XP=0,XQ=0; // XP：正在匯出
 function render(){
+ if(XP){XQ=1;return}
  needMain();
  if(S.theme==='pixel')setPix(S.pix);const b=S.board,t=T[S.theme]||(S.theme='plain',T.plain),sh=$('sheet');
  $('tabs').replaceChildren(...BOARDS.map(k=>el('button',k===b?'on':'',bName(k),()=>{S.board=k;save();render()})));
@@ -1225,8 +1228,8 @@ function texts(){$('whoOut').replaceChildren(...(S.who?[tx(tr('who')+'：'+S.who
 let lastArt='';
 // 賽區橫幅：只要有一個放不下，整張圖的賽區圖標就都改到橫幅上緣；LOGO＋隊名再放不下才縮小
 function fitSub(){const c=$('count'),t=$('title');c.style.fontSize=c.style.letterSpacing='';c.style.display='inline-block';c.style.whiteSpace='nowrap';const f=parseFloat(getComputedStyle(c).fontSize),w=c.offsetWidth;if(w)c.style.fontSize=(f*Math.min(1.12,Math.max(1,(t.offsetWidth-4)/w))).toFixed(2)+'px'}
-function fitPlayers(s){const a=[...s.querySelectorAll('.team>.p>.tx')];a.forEach(n=>n.style.fontSize='');
- for(const [n,w,m] of a.map(n=>{const p=n.parentNode,c=getComputedStyle(p);return[n,n.offsetWidth,Math.min(p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),n.closest('.team').clientWidth-20)]}))if(w>m+3)for(let k=m/w,i=0;i<8;i++,k-=.03){n.style.fontSize=Math.max(.55,k).toFixed(3)+'em';if(n.offsetWidth<=m)break}}
+function fitPlayers(s){const a=[...s.querySelectorAll('.team>.p>.tx,.slot>.tx')];a.forEach(n=>n.style.fontSize='');
+ for(const [n,w,m] of a.map(n=>{const p=n.parentNode,c=getComputedStyle(p);return[n,n.offsetWidth,Math.min(p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-(p.matches('.slot')?4:0),(n.closest('.team')?.clientWidth||9e3)-20)]}))if(w>m+(n.closest('.team')?3:0))for(let k=m/w,i=0;i<8;i++,k-=.03){n.style.fontSize=Math.max(.42,k).toFixed(3)+'em';if(n.offsetWidth<=m)break}}
 function fitBands(s){
  const bs=[...s.querySelectorAll('.lt.lit')];bs.forEach(b=>{b.classList.remove('gup','tight');b.style.fontSize=''});
  const over=b=>{const o=b.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(b.querySelector('.nm'));const t=r.getBoundingClientRect(),g=b.querySelector('.gem'),l=b.querySelector('.logo'),m=o.width*.04,
@@ -1276,11 +1279,12 @@ function scaleTall(s){
  s.style.setProperty('--k',k.toFixed(3));s.classList.add('tall');size(k)}
 // 填表人的上緣對齊大標題字的上緣
 const pun=t=>t.replace(/[\u2018\u2019\u02bc\u2032\u00b4\uff07]/g,"'").replace(/([A-Za-z])'[\s\u3000]+(m|s|t|d|re|ve|ll)(?![A-Za-z])/gi,"$1'$2").replace(/“([^“”⺀-鿿가-힯]*)”/g,'"$1"');
-function sizePics(s){const m=$('memoBox'),t=m.querySelector('.mt1'),pc=$('pics'),nO=$('noteOut');m.classList.remove('stk','nt');t.style.width=pc.style.marginTop=m.style.gridTemplateColumns='';
+function fitWho(){const o=$('whoOut'),m=$('memoBox');o.style.fontSize='';if(!o.offsetWidth||!m.offsetWidth)return;const w=o.offsetWidth,x=m.clientWidth*.45;if(w>x)o.style.fontSize=(parseFloat(getComputedStyle(o).fontSize)*Math.max(.5,x/w)).toFixed(2)+'px'}
+function sizePics(s){fitWho();const m=$('memoBox'),t=m.querySelector('.mt1'),pc=$('pics'),nO=$('noteOut');m.classList.remove('stk','nt');t.style.width=pc.style.marginTop=m.style.gridTemplateColumns='';
  const L=[...pc.children].filter(i=>i.naturalWidth);if(!L.length||!m.offsetWidth)return;
  const W=m.offsetWidth,o=$('whoOut').offsetWidth,g=10,R=L.map(i=>i.naturalWidth/i.naturalHeight),sum=R.reduce((a,r)=>a+r,0),base=L.length>1?155:R[0]<.9?180:165,fit=w=>(w-g*(L.length-1))/sum,put=H=>L.forEach((i,n)=>{i.style.width=(H*R[n]).toFixed(1)+'px';i.style.height=H.toFixed(1)+'px';i.style.objectFit='fill'});
  nO.style.width='max-content';const tw=nO.offsetWidth+2;nO.style.width='';
- const lcp=lcpLike(),gr=$('grid'),G=lcp?14:parseFloat(getComputedStyle(gr).columnGap)||14,cw=lcp?(gr.offsetWidth-3*G)/4:(gr.querySelector('.team')||m).offsetWidth,small=W<700,min=small?90:110;
+ const lcp=lcpLike(),gr=$('grid'),G=lcp?14:parseFloat(getComputedStyle(gr).columnGap)||14,cw=lcp?(gr.offsetWidth-3*G)/4:Math.min((gr.querySelector('.team')||m).offsetWidth,(gr.offsetWidth-2*G)/3),small=W<700,min=small?90:110;
  const col=k=>small?W*.4:k*(cw+G);let k=1;while(!small&&k<3&&col(k)-32<Math.max(min,Math.min(tw,220)))k++;
  const txt=!!S.note.trim();let H=0,stk=small;
  if(txt)for(;;k--){H=small?0:fit(W-14-col(k)-(o?o+18:0));stk=H<base*.92;if(stk)H=fit(W-14-col(k));if(H>=base*.75||k===1)break}
@@ -1354,6 +1358,12 @@ function pinTo(s){const NL=lineBreaks($('noteOut')),snap=[s,...s.querySelectorAl
   if(e.matches('button,.team,.lg,.lt,.box')){const r=e.getBoundingClientRect();Object.assign(o,{'box-sizing':'border-box',height:r.height+'px','min-height':'0','max-height':'none'});if(e.matches('.p')){o.width=r.width+'px';o['min-width']='0';o['max-width']='none'}}if(e.matches('.mt1,#noteOut,#whoOut')){const w=Math.ceil(e.getBoundingClientRect().width+.5);if(w>1)Object.assign(o,{'box-sizing':'border-box',width:w+'px','min-width':w+'px','max-width':w+'px',flex:'none'})}return[e.tagName,o]}),fam=getComputedStyle(s).fontFamily;
  return async(d,t)=>{[t,...t.querySelectorAll('[data-pin]')].forEach(e=>{const m=snap[e.getAttribute('data-pin')];if(!m)return;const[g,o]=m;let x=e;if(g==='BUTTON'){x=d.createElement('div');for(const a of e.attributes)x.setAttribute(a.name,a.value);x.append(...e.childNodes);e.replaceWith(x)}for(const p in o)x.style.setProperty(p,o[p],'important')});if(NL){const q=t.querySelector('#noteOut');if(q)q.replaceChildren(...NL.map(l=>{const v=d.createElement('div');v.style.cssText='display:block;white-space:nowrap';v.textContent=l;return v}))}
   try{await Promise.race([Promise.all([700,400].map(w=>d.fonts.load(w+' 16px '+fam,'2027 Aa屬性圖'+s.textContent))),new Promise(r=>setTimeout(r,4000))])}catch(e){}}}
+// 等圖上的照片、隊標、背景都載好，再排一次版
+async function imgsIn(s){const w=()=>Promise.race([Promise.all([...s.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.addEventListener('load',r);i.addEventListener('error',r)}))),new Promise(r=>setTimeout(r,4000))]);
+ const late=[...s.querySelectorAll('img')].some(i=>!i.complete);for(let n=0;n<3;n++){await w();await new Promise(r=>setTimeout(r,40));if([...s.querySelectorAll('img')].every(i=>i.complete))break}if(late){if(!MOB)trimOut(true);layout()}if(MOB)s.style.transform='none';s.style.zoom=1}
+async function fontsIn(s){const lim=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]),ls=[...document.querySelectorAll('.webcss')].filter(l=>!l.dataset.s);
+ if(ls.length)await lim(Promise.all(ls.map(l=>new Promise(r=>{l.addEventListener('load',r);l.addEventListener('error',r)}))),3500);
+ const f=getComputedStyle(s).fontFamily,t='2027 Aa屬性圖'+s.textContent;try{await lim(Promise.all([700,400].map(w=>document.fonts.load(w+' 16px '+f,t))),5000)}catch(e){}}
 async function shoot(s){
  const Q=2,W=s.offsetWidth,H=s.offsetHeight,bg=/url\("(.*)"\)/s.exec(s.style.backgroundImage||getComputedStyle(s).backgroundImage),bc=getComputedStyle(s).backgroundColor,swaps=[];let lost=0;
  const back=bg&&await cleanDraw(bg[1],W*Q,H*Q);if(bg&&!back)lost++;
@@ -1362,16 +1372,16 @@ async function shoot(s){
    const o=d||el('canvas');if(!d)lost++;for(const p of['width','height','display','position','left','top','right','bottom','margin','transform','transformOrigin','opacity','borderRadius','flex','zIndex','maxWidth','verticalAlign'])o.style[p]=c[p];return[i,o]}));
   for(const p of list)if(p){p[0].replaceWith(p[1]);swaps.push(p)}
   s.classList.add('nobg');
-  const c=await html2canvas(s,{scale:Q,windowWidth:1920,backgroundColor:null,onclone:pinTo(s)}),o=el('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');
+  const c=await html2canvas(s,{scale:Q,windowWidth:1920,backgroundColor:null,onclone:pinTo(s),ignoreElements:e=>e.classList?.contains('webcss')&&e.dataset.s!=='ok'}),o=el('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.fillStyle=bc;x.fillRect(0,0,o.width,o.height);if(back)x.drawImage(back,0,0,o.width,o.height);x.drawImage(c,0,0);
   const b=await new Promise((r,n)=>{try{o.toBlob(r,'image/png')}catch(e){n(e)}});if(!b)throw Error('memory');if(lost)toast(tr('lost'));return b
  }finally{s.classList.remove('nobg');for(const e of[s,...s.querySelectorAll('[data-pin]')])e.removeAttribute('data-pin');for(const [i,o] of swaps)o.replaceWith(i)}}
 $('save').onclick=async()=>{
  if(!window.html2canvas)return toast('匯出元件未載入，請連網後重新整理');
- const s=$('sheet');s.classList.add('exporting');if(!MOB){trimOut(true);layout()}s.style.zoom=1;
+ const s=$('sheet');await fontsIn(s);s.classList.add('exporting');if(MOB){layout();s.style.transform='none'}if(!MOB){trimOut(true);layout()}s.style.zoom=1;await imgsIn(s);XP=1;
  try{const blob=await shoot(s),name=(S.board==='MY'?'MyTeams':S.board)+'-chart.png';await give(blob,name)}
  catch(x){toast('匯出失敗：'+x.message)}
- s.classList.remove('exporting');if(!MOB)trimOut(false);layout()};
+ XP=0;s.classList.remove('exporting');if(!MOB)trimOut(false);layout();if(XQ){XQ=0;render()}};
 $('admin').hidden=true;$('admBtn').hidden=LOCKED;$('pub').hidden=WEB;{
  $('lcpEdit').onclick=()=>{for(const g of LEAGUES)$('pool'+g).value=POOL[g];$('pool').showModal()};
  $('poolX').onclick=()=>$('pool').close();
@@ -1381,6 +1391,7 @@ $('admin').hidden=true;$('admBtn').hidden=LOCKED;$('pub').hidden=WEB;{
  $('bgDel').onclick=async()=>{const n='bg:'+S.theme;delete S.logos[n];if(DB&&SHARED[n]){try{await DB.doc('logos/'+lid(n)).delete()}catch(x){return toast(tr('fail'))}delete SHARED[n]}lastArt='';save();render()};
  $('pub').onclick=()=>{const cfg='/*CFG*/let LOCKED=true,BUILTIN='+JSON.stringify({...BUILTIN,...S.logos})+';/*END*/',a=el('a');a.download='index.html';
   a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>'+SOURCE.replace(/\/\*CFG\*\/.*?\/\*END\*\//,()=>cfg)],{type:'text/html'}));a.click()}}
+let refit=()=>layout(),rfT;document.fonts.addEventListener?.('loadingdone',()=>{clearTimeout(rfT);rfT=setTimeout(()=>{if(!$('sheet').classList.contains('exporting'))refit()},60)});
 render();document.fonts.ready.then(()=>{lastArt='';render()});document.fonts.load('16px "Cubic 11"','2027屬性圖').then(()=>layout()).catch(()=>{});
 
 // 名單放在 teams.txt、新隊標放在 logos/隊名.png，改檔案就會更新
@@ -1482,9 +1493,9 @@ function bar(){const big=zf>1.01,L=S.stick[S.board]||[],o=L[selSt],row=(...b)=>{
 $('sheet').addEventListener('pointerdown',e=>{const s=e.target.closest('.st'),i=s?[...document.querySelectorAll('#sheet .st')].indexOf(s):-1;if(i!==selSt){selSt=i;bar()}});
 addEventListener('focusin',e=>{if(e.target.matches('#app input,#app textarea'))document.body.classList.add('typing')});addEventListener('focusout',()=>document.body.classList.remove('typing'));
 // 預覽用等比縮放，內容與匯出圖完全一致
-const blay=layout;layout=()=>{const s=$('sheet');if(!open||!s.offsetWidth)return;s.style.transform='none';blay();s.style.zoom=1;const p=s.parentNode,z=p.clientWidth/s.offsetWidth;window.MZ=z;s.style.transformOrigin='0 0';s.style.transform=`scale(${z})`;p.style.height=s.offsetHeight*z+'px'};
+const blay=layout;layout=()=>{const s=$('sheet');if(XP){XQ=1;return}if(!open||!s.offsetWidth)return;s.style.transform='none';blay();s.style.zoom=1;const p=s.parentNode,z=p.clientWidth/s.offsetWidth;window.MZ=z;s.style.transformOrigin='0 0';s.style.transform=`scale(${z})`;p.style.height=s.offsetHeight*z+'px'};
 
-render=()=>{if(open){base();trimOut(true)}view()};
+render=()=>{if(XP){XQ=1;return}if(open){base();trimOut(true)}view()};
 // 兩指縮放只放大圖片，下方按鈕固定不動
 let zf=1,pz=null;const pv=$('pvs'),dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 zoomTo=(f,cx,cy)=>{f=Math.max(1,Math.min(5,f));const s=$('sheet'),p=s.parentNode,r=pv.getBoundingClientRect(),o=p.getBoundingClientRect();cx??=r.left+r.width/2;cy??=r.top+r.height/2;const u=(cx-o.left)/o.width,v=(cy-o.top)/o.height;zf=f;
@@ -1493,6 +1504,7 @@ pv.addEventListener('touchstart',e=>{if(e.touches.length===2)pz=[dist(e.touches)
 pv.addEventListener('touchmove',e=>{if(!pz||e.touches.length!==2)return;e.preventDefault();const t=e.touches;zoomTo(pz[1]*dist(t)/pz[0],(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2)},{passive:false});
 pv.addEventListener('touchend',e=>{if(pz&&e.touches.length<2){pz=null;bar()}});
 for(const n of['gesturestart','gesturechange'])$('sheetwrap').addEventListener(n,e=>e.preventDefault(),{passive:false});
+refit=()=>{fitNames(app,'.mt .hd');middle(app);if(open)layout()};
 render();document.fonts.ready.then(render);
 }
 </script>
