@@ -5,7 +5,7 @@
 
 [PCS]
 CFO: 1Jiang, JunJia, HongSuo, Shunn, Kino, 2274
-DCG:
+DCG: Driver, Pop9, Pretender, ChiCh1, Feng
 GZ: Hasu7, Xin, XiaoXiang, Hermes, ShiauC
 TBC:
 TBC:
@@ -15,7 +15,7 @@ TBC:
 
 [VCS]
 GAM: Kiaya, Sylvie, Callme, Artemis, Taki
-MVK: Kratos, Umi, SanSan, Chika, Harky, SiuLoong
+MVK: Kratos, Umi, SanSan, Chika, Harky, Callian
 TSW: Pun, Hizto, Dire, Eddie
 SGW: Hiro02, Nern, AisyL, Aomine, Elio
 SGP:
