@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png?v=2">
 <title>戰隊屬性圖</title>
-<script>/* 字體在背景載入，載不到也不會卡住畫面 */window.webCss=(id,href)=>{const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.className='webcss';l.href=href;l.onload=()=>{l.dataset.s='ok'};l.onerror=()=>{l.dataset.s='no'};document.head.append(l);return l};webCss('gfont','https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Chiron+GoRound+TC:wght@400;700&family=LXGW+Marker+Gothic&display=swap')</script>
+<script>/* 字體在背景載入，載不到也不會卡住畫面 */window.webCss=(id,href)=>{const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.className='webcss';l.crossOrigin='anonymous';l.href=href;l.onload=()=>{l.dataset.s='ok'};l.onerror=()=>{l.dataset.s='no'};document.head.append(l);return l};webCss('gfont','https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Chiron+GoRound+TC:wght@400;700&family=LXGW+Marker+Gothic&display=swap')</script>
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:10px;background:#e9e9e7;color:#222;font:13px/1.5 "Noto Sans TC","Noto Sans KR",sans-serif}
@@ -280,6 +280,7 @@ dialog{background:#fff;color:#222;color-scheme:light}#sp{width:min(900px,94vw);m
 #sheet .lg .line{z-index:2}
 #sheet .slot{position:relative;overflow:visible}.se{position:absolute;z-index:3;top:-9px;width:21px;height:21px;display:flex;align-items:center;justify-content:center;border:1px solid #bbb;border-radius:50%;background:#fff;color:#222;cursor:pointer}.se.rx{right:-6px}.se.pe{right:18px}.se:hover{background:#222;color:#fff;border-color:#222}.exporting .se{display:none}#sheet:not(.exporting) #custom:has(.se){row-gap:11px}
 #sheet .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#sheet #custom{grid-template-columns:repeat(4,minmax(0,1fr))}#sheet .row>.box,#sheet .slot{min-width:0}
+#sheet:not(.cb) #legend .tx{letter-spacing:var(--ll,0em);margin-right:calc(var(--ll,0em)*-1)}
 /* v67 */
 @media(max-resolution:1.4dppx){#sheet.cb:not(.exporting) :is(.p,.chip,#title,#legend,.lt,.box b,.slot,#noteOut,.who){font-weight:400!important}
 #sheet.cb:not(.exporting) .p{-webkit-text-stroke:.022em currentColor!important}#sheet.cb:not(.exporting) :is(.chip,.lt,#legend,.box b,#noteOut){-webkit-text-stroke:.05em currentColor!important}#sheet.cb:not(.exporting) #title{-webkit-text-stroke:.03em currentColor!important}}
@@ -1298,7 +1299,7 @@ function sizePics(s){fitWho();const m=$('memoBox'),t=m.querySelector('.mt1'),pc=
    const h=ok(full)?full:ok(part)?part:Math.min(part,fit(I-20-Math.max(tw<wd*2?tw:wd,o+2)));if(h>Math.min(base,H)+2){m.classList.add('stk');m.style.gridTemplateColumns=(I-19-pw(h)).toFixed(1)+'px auto';put(h);sink();return}}}
  m.classList.toggle('stk',stk);const c=(col(k)-32).toFixed(1)+'px';if(stk)m.style.gridTemplateColumns=c+' auto';else t.style.width=c;put(Math.min(tall(base),H));sink()}
 function layout(){
- const s=$('sheet');if(!s.offsetWidth)return;s.style.zoom=1;fitLegend();scaleTall(s);sizePics(s);fitNames(s,'.team>.chip');fitPlayers(s);fitSub();fitBands(s);if(lcpLike()){const n=s.querySelector('.team>.chip .nm'),v=n&&n.style.fontSize?(parseFloat(n.style.fontSize)*20/17.5).toFixed(2)+'px':'';s.querySelectorAll('.lt').forEach(e=>e.style.fontSize=v)}centre([...s.querySelectorAll('.lt .nm')]);fitLegend();middle(s);s.querySelectorAll('.team.lit,.lt.lit').forEach(glow);
+ const s=$('sheet');if(!s.offsetWidth)return;s.style.zoom=1;$('legend').style.setProperty('--ll',S.lang==='en'?'0em':S.lang==='ko'?'.08em':'.065em');fitLegend();scaleTall(s);sizePics(s);fitNames(s,'.team>.chip');fitPlayers(s);fitSub();fitBands(s);if(lcpLike()){const n=s.querySelector('.team>.chip .nm'),v=n&&n.style.fontSize?(parseFloat(n.style.fontSize)*20/17.5).toFixed(2)+'px':'';s.querySelectorAll('.lt').forEach(e=>e.style.fontSize=v)}centre([...s.querySelectorAll('.lt .nm')]);fitLegend();middle(s);s.querySelectorAll('.team.lit,.lt.lit').forEach(glow);
  const t=T[S.theme],w=s.offsetWidth,h=s.offsetHeight,own=SHARED['bg:'+S.theme]||(!LOCKED&&S.logos['bg:'+S.theme])||BUILTIN['bg:'+S.theme],key=[S.theme,w,h,own&&own.length,S.theme==='pixel'?setPix.v:'',S.lang==='en',S.board==='MY',CB()].join();
  if(key!==lastArt){lastArt=key;
   s.style.backgroundImage=`url("${own||'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${t.art(w,h)}</svg>`)}")`;
@@ -1352,18 +1353,28 @@ async function cleanDraw(src,w,h,fit){
  else ways.push(()=>ld(src,true));
  for(const f of ways)try{const i=await f(),c=el('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));const x=c.getContext('2d');const iw=i.naturalWidth||i.width,ih=i.naturalHeight||i.height,z=fit&&iw&&ih?Math.min(c.width/iw,c.height/ih):0,dw=z?iw*z:c.width,dh=z?ih*z:c.height;x.drawImage(i,(c.width-dw)/2,(c.height-dh)/2,dw,dh);x.getImageData(0,0,1,1);return c}catch(e){}
  return null}
+// 副本不重新下載樣式：把這張圖用到的 @font-face 直接帶過去
+const WEBF=/^["']?(Noto Sans TC|Noto Sans KR|Chiron GoRound TC|LXGW Marker Gothic)["']?$/;
+function faceCss(s){const C=new Set([...'2027 Aa屬性圖'+s.textContent].map(c=>c.codePointAt(0))),F=new Set([s,$('count')].flatMap(e=>getComputedStyle(e).fontFamily.split(',').map(x=>x.trim().replace(/["']/g,'')))),o=[];
+ for(const l of document.querySelectorAll('.webcss'))try{for(const r of l.sheet.cssRules){if(r.type!==5||!F.has(r.style.getPropertyValue('font-family').replace(/["']/g,'')))continue;const u=r.style.getPropertyValue('unicode-range');if(u){const R=u.split(',').map(x=>{const [a,b]=x.trim().slice(2).split('-');return a.includes('?')?[parseInt(a.replace(/\?/g,'0'),16),parseInt(a.replace(/\?/g,'F'),16)]:[parseInt(a,16),parseInt(b||a,16)]});let k=false;for(const c of C)if(R.some(([a,b])=>c>=a&&c<=b)){k=true;break}if(!k)continue}o.push(r.cssText)}}catch(e){}
+ return o.join('\n')}
+// 只用內建字體（字體還沒到齊時整張統一）
+function sysFont(on){for(const e of[$('sheet'),$('count')]){e.style.fontFamily='';if(on)e.style.fontFamily=[...getComputedStyle(e).fontFamily.split(',').map(x=>x.trim()).filter(x=>!WEBF.test(x)&&x!=='sans-serif'),'system-ui','-apple-system','"PingFang TC"','"Microsoft JhengHei"','sans-serif'].join(',')}$('sheet').dataset.sys=on?1:''}
+const txW=e=>{if(!e.firstChild||e.children.length||!e.textContent.trim())return 0;const r=e.ownerDocument.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};
 const PIN=['font-family','font-size','font-weight','font-style','line-height','letter-spacing','text-align','white-space','text-transform','padding-top','padding-right','padding-bottom','padding-left','margin-top','margin-right','margin-bottom','margin-left','border-top-width','border-right-width','border-bottom-width','border-left-width'];
 function lineBreaks(e){const n=e&&e.firstChild;if(!n||n.nodeType!==3)return null;const t=n.data,r=document.createRange(),L=[];let y=null,c='',i=0;for(const ch of t){r.setStart(n,i);r.setEnd(n,i+ch.length);i+=ch.length;const q=[...r.getClientRects()].pop();if(q&&q.width&&(y===null||q.top>y+q.height*.6)){if(y!==null){L.push(c);c=''}y=q.top}c+=ch}L.push(c);return L.map(x=>x.trim())}
 function pinTo(s){const NL=lineBreaks($('noteOut')),snap=[s,...s.querySelectorAll('*')].map((e,i)=>{e.setAttribute('data-pin',i);const c=getComputedStyle(e),o={};if(e===s)Object.assign(o,{'box-sizing':'border-box',width:s.offsetWidth+'px',height:s.offsetHeight+'px','min-height':'0',zoom:'1'});for(const p of PIN)o[p]=c.getPropertyValue(p);
-  if(e.matches('button,.team,.lg,.lt,.box')){const r=e.getBoundingClientRect();Object.assign(o,{'box-sizing':'border-box',height:r.height+'px','min-height':'0','max-height':'none'});if(e.matches('.p')){o.width=r.width+'px';o['min-width']='0';o['max-width']='none'}}if(e.matches('.mt1,#noteOut,#whoOut')){const w=Math.ceil(e.getBoundingClientRect().width+.5);if(w>1)Object.assign(o,{'box-sizing':'border-box',width:w+'px','min-width':w+'px','max-width':w+'px',flex:'none'})}return[e.tagName,o]}),fam=getComputedStyle(s).fontFamily;
- return async(d,t)=>{[t,...t.querySelectorAll('[data-pin]')].forEach(e=>{const m=snap[e.getAttribute('data-pin')];if(!m)return;const[g,o]=m;let x=e;if(g==='BUTTON'){x=d.createElement('div');for(const a of e.attributes)x.setAttribute(a.name,a.value);x.append(...e.childNodes);e.replaceWith(x)}for(const p in o)x.style.setProperty(p,o[p],'important')});if(NL){const q=t.querySelector('#noteOut');if(q)q.replaceChildren(...NL.map(l=>{const v=d.createElement('div');v.style.cssText='display:block;white-space:nowrap';v.textContent=l;return v}))}
-  try{await Promise.race([Promise.all([700,400].map(w=>d.fonts.load(w+' 16px '+fam,'2027 Aa屬性圖'+s.textContent))),new Promise(r=>setTimeout(r,4000))])}catch(e){}}}
+  if(e.matches('button,.team,.lg,.lt,.box')){const r=e.getBoundingClientRect();Object.assign(o,{'box-sizing':'border-box',height:r.height+'px','min-height':'0','max-height':'none'});if(e.matches('.p')){o.width=r.width+'px';o['min-width']='0';o['max-width']='none'}}if(e.matches('.mt1,#noteOut,#whoOut')){const w=Math.ceil(e.getBoundingClientRect().width+.5);if(w>1)Object.assign(o,{'box-sizing':'border-box',width:w+'px','min-width':w+'px','max-width':w+'px',flex:'none'})}return[e.tagName,o,e.id==='noteOut'?0:txW(e)]}),fam=getComputedStyle(s).fontFamily,FC=s.dataset.sys?'':faceCss(s);
+ return async(d,t)=>{if(FC){const y=d.createElement('style');y.textContent=FC;d.head.append(y)}[t,...t.querySelectorAll('[data-pin]')].forEach(e=>{const m=snap[e.getAttribute('data-pin')];if(!m)return;const[g,o]=m;let x=e;if(g==='BUTTON'){x=d.createElement('div');for(const a of e.attributes)x.setAttribute(a.name,a.value);x.append(...e.childNodes);e.replaceWith(x)}for(const p in o)x.style.setProperty(p,o[p],'important')});if(NL){const q=t.querySelector('#noteOut');if(q)q.replaceChildren(...NL.map(l=>{const v=d.createElement('div');v.style.cssText='display:block;white-space:nowrap';v.textContent=l;return v}))}
+  try{await Promise.race([Promise.all([700,400].map(w=>d.fonts.load(w+' 16px '+fam,'2027 Aa屬性圖'+s.textContent))),new Promise(r=>setTimeout(r,6000))])}catch(e){}
+  if(!s.dataset.sys)for(const e of t.querySelectorAll('[data-pin]')){const m=snap[e.getAttribute('data-pin')];if(m&&m[2]&&Math.abs(txW(e)-m[2])>Math.max(1.5,m[2]*.02))throw Error('FONT')}}}
 // 等圖上的照片、隊標、背景都載好，再排一次版
 async function imgsIn(s){const w=()=>Promise.race([Promise.all([...s.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.addEventListener('load',r);i.addEventListener('error',r)}))),new Promise(r=>setTimeout(r,4000))]);
  const late=[...s.querySelectorAll('img')].some(i=>!i.complete);for(let n=0;n<3;n++){await w();await new Promise(r=>setTimeout(r,40));if([...s.querySelectorAll('img')].every(i=>i.complete))break}if(late){if(!MOB)trimOut(true);layout()}if(MOB)s.style.transform='none';s.style.zoom=1}
 async function fontsIn(s){const lim=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]),ls=[...document.querySelectorAll('.webcss')].filter(l=>!l.dataset.s);
  if(ls.length)await lim(Promise.all(ls.map(l=>new Promise(r=>{l.addEventListener('load',r);l.addEventListener('error',r)}))),3500);
- const f=getComputedStyle(s).fontFamily,t='2027 Aa屬性圖'+s.textContent;try{await lim(Promise.all([700,400].map(w=>document.fonts.load(w+' 16px '+f,t))),5000)}catch(e){}}
+ const f=getComputedStyle(s).fontFamily,t='2027 Aa屬性圖'+s.textContent,PR=[[700,f,t],[400,f,t],[400,getComputedStyle($('count')).fontFamily,$('count').textContent]];try{await lim(Promise.all(PR.map(([w,q,x])=>document.fonts.load(w+' 16px '+q,x))),5000)}catch(e){}
+ sysFont(false);let ok=![...document.querySelectorAll('.webcss')].some(l=>!l.dataset.s);try{ok=ok&&PR.every(([w,q,x])=>document.fonts.check(w+' 16px '+q,x))}catch(e){}if(!ok)sysFont(true)}
 async function shoot(s){
  const Q=2,W=s.offsetWidth,H=s.offsetHeight,bg=/url\("(.*)"\)/s.exec(s.style.backgroundImage||getComputedStyle(s).backgroundImage),bc=getComputedStyle(s).backgroundColor,swaps=[];let lost=0;
  const back=bg&&await cleanDraw(bg[1],W*Q,H*Q);if(bg&&!back)lost++;
@@ -1372,16 +1383,16 @@ async function shoot(s){
    const o=d||el('canvas');if(!d)lost++;for(const p of['width','height','display','position','left','top','right','bottom','margin','transform','transformOrigin','opacity','borderRadius','flex','zIndex','maxWidth','verticalAlign'])o.style[p]=c[p];return[i,o]}));
   for(const p of list)if(p){p[0].replaceWith(p[1]);swaps.push(p)}
   s.classList.add('nobg');
-  const c=await html2canvas(s,{scale:Q,windowWidth:1920,backgroundColor:null,onclone:pinTo(s),ignoreElements:e=>e.classList?.contains('webcss')&&e.dataset.s!=='ok'}),o=el('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');
+  const c=await html2canvas(s,{scale:Q,windowWidth:1920,backgroundColor:null,onclone:pinTo(s),ignoreElements:e=>e.classList?.contains('webcss')}),o=el('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.fillStyle=bc;x.fillRect(0,0,o.width,o.height);if(back)x.drawImage(back,0,0,o.width,o.height);x.drawImage(c,0,0);
   const b=await new Promise((r,n)=>{try{o.toBlob(r,'image/png')}catch(e){n(e)}});if(!b)throw Error('memory');if(lost)toast(tr('lost'));return b
  }finally{s.classList.remove('nobg');for(const e of[s,...s.querySelectorAll('[data-pin]')])e.removeAttribute('data-pin');for(const [i,o] of swaps)o.replaceWith(i)}}
 $('save').onclick=async()=>{
  if(!window.html2canvas)return toast('匯出元件未載入，請連網後重新整理');
  const s=$('sheet');await fontsIn(s);s.classList.add('exporting');if(MOB){layout();s.style.transform='none'}if(!MOB){trimOut(true);layout()}s.style.zoom=1;await imgsIn(s);XP=1;
- try{const blob=await shoot(s),name=(S.board==='MY'?'MyTeams':S.board)+'-chart.png';await give(blob,name)}
+ try{let blob;try{blob=await shoot(s)}catch(x){if(x.message!=='FONT')throw x;document.querySelectorAll('.html2canvas-container').forEach(e=>e.remove());XP=0;sysFont(true);if(!MOB)trimOut(true);layout();if(MOB)s.style.transform='none';s.style.zoom=1;XP=1;blob=await shoot(s)}const name=(S.board==='MY'?'MyTeams':S.board)+'-chart.png';await give(blob,name)}
  catch(x){toast('匯出失敗：'+x.message)}
- XP=0;s.classList.remove('exporting');if(!MOB)trimOut(false);layout();if(XQ){XQ=0;render()}};
+ XP=0;sysFont(false);s.classList.remove('exporting');if(!MOB)trimOut(false);layout();if(XQ){XQ=0;render()}};
 $('admin').hidden=true;$('admBtn').hidden=LOCKED;$('pub').hidden=WEB;{
  $('lcpEdit').onclick=()=>{for(const g of LEAGUES)$('pool'+g).value=POOL[g];$('pool').showModal()};
  $('poolX').onclick=()=>$('pool').close();
