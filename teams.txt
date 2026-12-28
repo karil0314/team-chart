@@ -21,7 +21,7 @@ SGW: Hiro02, Nern, AisyL, Aomine, Elio
 SGP:
 SCBC:
 TGB:
-TBC:
+NGU: Warrior, Tiphat, TT, Slowz, Bunn
 
 [LJL]
 SHG: Marble
@@ -84,3 +84,13 @@ OpTic: Dhokla, KryRa, Toasty, Zven, Isles
 Sentinels: Horder, HamBak, DARKWINGS, Rahel, Huhi
 Shopify Rebellion: Clear, Gryffinn, Quad, Massu, Vulcan
 Team Liquid: Morgan, Josedeodo, Quid, FBI, Ackerman
+
+[CBLOL]
+FUR: fNb, Feng, Tatu, Tutsz, Ayu, frosty
+FX: Makes, CarioK, cody, Brance, Telas
+KBM: curty, SCARY, Grevthar, Kojima, Guigs
+KST: Guigo, Disamis, Fuuu, Morttheus, Momochi
+LOS: Howling, Curse, FIESTA, Duduhh, JoJo
+LOUD: Xyno, Sinatra, Kaze, ceo, uZent
+PAIN: Boal, STEPZ, Namiru, Rabelo, Trymbi
+RED: zynts, Samkz, Mireu, Wayne, Manel
